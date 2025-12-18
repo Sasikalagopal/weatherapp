@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Weather App</title>
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #74ebd5, #ACB6E5);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      height: 100vh;
+      margin: 0;
+      padding-top: 40px;
+      color: #333;
+    }
+
+    h1 {
+      font-size: 2.5rem;
+      margin-bottom: 20px;
+    }
+
+    form {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 30px;
+    }
+
+    .input {
+      padding: 10px 15px;
+      width: 250px;
+      border-radius: 25px;
+      border: 1px solid #ccc;
+      font-size: 1rem;
+      text-align: center;
+      outline: none;
+    }
+
+    button {
+      margin-left: 10px;
+      padding: 10px 20px;
+      border: none;
+      border-radius: 25px;
+      background-color: #333;
+      color: white;
+      font-weight: bold;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+
+    button:hover {
+      background-color: #555;
+    }
+
+    .weather-container {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 20px;
+    }
+
+    .card {
+      background-color: rgba(255, 255, 255, 0.9);
+      border-radius: 20px;
+      padding: 20px;
+      width: 250px;
+      text-align: center;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+      position: relative;
+    }
+
+    .delete-btn {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      background-color: red;
+      border: none;
+      color: white;
+      border-radius: 50%;
+      width: 25px;
+      height: 25px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    img {
+      width: 70px;
+    }
+  </style>
+</head>
+<body>
+  <h1>🌦 Weather forecaste</h1>
+
+  <form method="POST">
+    {% csrf_token %}
+    {{ form.name }}
+    <button type="submit">Add City</button>
+  </form>
+
+  <div class="weather-container">
+    {% for weather in weather_data %}
+    <div class="card">
+      <form action="{% url 'delete_city' weather.city %}" method="POST" style="display:inline;">
+        {% csrf_token %}
+        <button class="delete-btn" title="Remove City">×</button>
+      </form>
+      <h2>{{ weather.city }}</h2>
+      <img src="http://openweathermap.org/img/w/{{ weather.icon }}.png" alt="Weather icon">
+      <p><strong>{{ weather.temperature }}°C</strong></p>
+      <p>{{ weather.description|title }}</p>
+    </div>
+    {% endfor %}
+  </div>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
